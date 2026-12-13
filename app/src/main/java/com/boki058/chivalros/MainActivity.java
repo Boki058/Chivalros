@@ -42,6 +42,13 @@ public class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(getColor(R.color.paper));
         root.setPadding(dp(24), dp(28), dp(24), dp(20));
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            view.setPadding(dp(24) + insets.getSystemWindowInsetLeft(),
+                    dp(28) + insets.getSystemWindowInsetTop(),
+                    dp(24) + insets.getSystemWindowInsetRight(),
+                    dp(20) + insets.getSystemWindowInsetBottom());
+            return insets;
+        });
 
         TextView heading = new TextView(this);
         heading.setText(R.string.screen_title);
@@ -170,8 +177,8 @@ public class MainActivity extends Activity {
         dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(view -> {
                     String noteTitle = title.getText().toString().trim();
-                    String noteBody = body.getText().toString().trim();
-                    if (noteTitle.isEmpty() && noteBody.isEmpty()) {
+                    String noteBody = body.getText().toString();
+                    if (noteTitle.isEmpty() && noteBody.trim().isEmpty()) {
                         title.setError(getString(R.string.note_title_hint));
                         return;
                     }
@@ -228,7 +235,8 @@ public class MainActivity extends Activity {
                 item.put("title", note.title);
                 item.put("body", note.body);
                 array.put(item);
-            } catch (JSONException ignored) {
+            } catch (JSONException exception) {
+                throw new IllegalStateException(exception);
             }
         }
         getSharedPreferences(PREFERENCES, MODE_PRIVATE).edit()
