@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Chivalros Notes</string>
+    <string name="screen_title">Your notes</string>
+    <string name="add_note">New note</string>
+    <string name="edit_note">Edit note</string>
+    <string name="note_title_hint">Title</string>
+    <string name="note_body_hint">Write something…</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="delete_note_title">Delete note?</string>
+    <string name="delete_note_message">This note will be removed permanently.</string>
+    <string name="notes_subtitle">Keep your thoughts in one place.</string>
+    <string name="empty_notes">Your notes will appear here.</string>
+    <string name="untitled_note">Untitled note</string>
+</resources>

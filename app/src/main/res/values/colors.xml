@@ -1,0 +1,10 @@
+<resources>
+    <color name="ink">#202B2C</color>
+    <color name="muted_ink">#697777</color>
+    <color name="paper">#F5F7F2</color>
+    <color name="card">#FFFFFF</color>
+    <color name="accent">#326C62</color>
+    <color name="accent_dark">#245349</color>
+    <color name="divider">#E3E9E3</color>
+    <color name="delete">#A64040</color>
+</resources>
